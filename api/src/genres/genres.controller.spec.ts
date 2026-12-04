@@ -5,10 +5,23 @@ import { GenresService } from './genres.service';
 describe('GenresController', () => {
   let controller: GenresController;
 
+  const mockGenresService = {
+    create: jest.fn(),
+    findAll: jest.fn(),
+    findOne: jest.fn(),
+    update: jest.fn(),
+    remove: jest.fn(),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [GenresController],
-      providers: [GenresService],
+      providers: [
+        {
+          provide: GenresService,
+          useValue: mockGenresService,
+        },
+      ],
     }).compile();
 
     controller = module.get<GenresController>(GenresController);
