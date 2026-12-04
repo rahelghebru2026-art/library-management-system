@@ -7,18 +7,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  PATRON
-  LIBRARIAN
-}
-
 model User {
   id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
+  password  String
   role      Role     @default(PATRON)
   createdAt DateTime @default(now())
-  reviews Review[]
+  reviews   Review[]
 }
 
 model Genre {
@@ -34,9 +30,10 @@ model Book {
   isbn          String?  @unique
   publishedYear Int?
   genreId       Int
-  genre         Genre    @relation(fields: [genreId], references: [id])
   createdAt     DateTime @default(now())
-  reviews Review[]
+  totalCopies   Int      @default(1)
+  genre         Genre    @relation(fields: [genreId], references: [id])
+  reviews       Review[]
 }
 
 model Review {
@@ -46,7 +43,11 @@ model Review {
   rating    Int
   comment   String?
   createdAt DateTime @default(now())
+  book      Book     @relation(fields: [bookId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
 
-  book Book @relation(fields: [bookId], references: [id])
-  user User @relation(fields: [userId], references: [id])
+enum Role {
+  PATRON
+  LIBRARIAN
 }
