@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fb;
+  color: #222;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+.site-header {
+  background: #243b55;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0 0 10px;
+  font-size: 2.2rem;
+}
+
+.site-header p {
+  margin: 0;
+}
+
+.catalog-container,
+.detail-container {
+  width: min(1100px, 92%);
+  margin: 35px auto;
+}
+
+.catalog-heading {
+  margin-bottom: 30px;
+}
+
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-container button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #243b55;
+  color: white;
+  cursor: pointer;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-container select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.book-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-cover,
+.detail-cover {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dce6f1;
+  font-size: 4rem;
+}
+
+.book-info {
+  padding: 18px;
+}
+
+.book-info h3 {
+  margin-top: 0;
+}
+
+.book-author,
+.book-genre {
+  color: #666;
+}
+
+.details-link,
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #1769aa;
+  font-weight: bold;
+}
+
+.status-message {
+  text-align: center;
+  padding: 30px;
+  color: #555;
+}
+
+.error-message {
+  color: #c0392b;
+  padding: 12px;
+}
+
+.detail-container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.book-detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 35px;
+  margin-top: 25px;
+}
+
+.detail-information {
+  line-height: 1.8;
+}
+
+.detail-information h1 {
+  margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  .search-container {
+    flex-direction: column;
+  }
+
+  .filter-container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .book-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    min-height: 200px;
+  }
+}
