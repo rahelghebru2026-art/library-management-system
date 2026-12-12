@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsImVtYWlsIjoicmFoZWxnb2l0b20yMDI2QGV4YW1wbGUuY29tIiwicm9sZSI6IlBBVFJPTiIsImlhdCI6MTc5NzA2NzI3OCwiZXhwIjoxNzk3MTUzNjc4fQ.OsfGbYHlkMuMo_sjNX1J1-m0v83hxOyb6GtQgbXAsPM
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "rahelgoitom2026@example.com",
+  "password": "12345678"
+}
+
+### Create booking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "spaceId": 1,
+  "date": "2026-12-15",
+  "startTime": "09:00",
+  "endTime": "11:00"
+}
+
+### Test conflicting booking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "spaceId": 1,
+  "date": "2026-12-15",
+  "startTime": "10:00",
+  "endTime": "12:00"
+}
+
+### My bookings
+GET {{baseUrl}}/bookings/my
+Authorization: Bearer {{token}}
+
+### All bookings
+GET {{baseUrl}}/bookings/admin
+Authorization: Bearer {{token}}
+
+### Create borrowing request
+POST {{baseUrl}}/borrow-requests
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "bookIds": [1]
+}
+
+### My borrowing requests
+GET {{baseUrl}}/borrow-requests/my
+Authorization: Bearer {{token}}

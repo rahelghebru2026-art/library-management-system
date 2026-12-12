@@ -7,15 +7,25 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ================================
+// USER
+// ================================
+
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  password  String
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
-  reviews   Review[]
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  password       String
+  role           Role            @default(PATRON)
+  createdAt      DateTime        @default(now())
+  reviews        Review[]
+  borrowRequests BorrowRequest[]
+  bookings       Booking[]
 }
+
+// ================================
+// GENRE
+// ================================
 
 model Genre {
   id    Int    @id @default(autoincrement())
@@ -23,18 +33,27 @@ model Genre {
   books Book[]
 }
 
+// ================================
+// BOOK
+// ================================
+
 model Book {
-  id            Int      @id @default(autoincrement())
-  title         String
-  author        String
-  isbn          String?  @unique
-  publishedYear Int?
-  genreId       Int
-  createdAt     DateTime @default(now())
-  totalCopies   Int      @default(1)
-  genre         Genre    @relation(fields: [genreId], references: [id])
-  reviews       Review[]
+  id             Int             @id @default(autoincrement())
+  title          String
+  author         String
+  isbn           String?         @unique
+  publishedYear  Int?
+  genreId        Int
+  createdAt      DateTime        @default(now())
+  totalCopies    Int             @default(1)
+  genre          Genre           @relation(fields: [genreId], references: [id])
+  reviews        Review[]
+  borrowRequests BorrowRequest[]
 }
+
+// ================================
+// REVIEW
+// ================================
 
 model Review {
   id        Int      @id @default(autoincrement())
@@ -47,7 +66,80 @@ model Review {
   user      User     @relation(fields: [userId], references: [id])
 }
 
+// ================================
+// BORROW REQUEST
+// ================================
+
+model BorrowRequest {
+  id         Int          @id @default(autoincrement())
+  userId     Int
+  bookId     Int
+  requestDate DateTime    @default(now())
+  dueDate    DateTime?
+  returnDate DateTime?
+  status     BorrowStatus @default(PENDING)
+  fineAmount Float        @default(0)
+  createdAt  DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+// ================================
+// LIBRARY SPACE
+// ================================
+
+model Space {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  capacity    Int       @default(1)
+  bookings    Booking[]
+}
+
+// ================================
+// SPACE BOOKING
+// ================================
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  date      DateTime
+  startTime DateTime
+  endTime   DateTime
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  space Space @relation(fields: [spaceId], references: [id])
+
+  @@index([userId])
+  @@index([spaceId, date])
+}
+
+// ================================
+// ENUMS
+// ================================
+
 enum Role {
   PATRON
   LIBRARIAN
+}
+
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
 }
